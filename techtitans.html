@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>techTitans — Monochrome Tech &amp; Hardware Showroom | Rangpur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              obsidian: '#050505',
+              charcoal: '#0A0A0A',
+              graphite: '#121212',
+              slateGlass: '#161616',
+              silverBright: '#F4F4F5',
+              silverSoft: '#A1A1AA',
+              silverMuted: '#71717A',
+            },
+            fontFamily: {
+              display: ['Montserrat', 'Poppins', 'Inter', 'sans-serif'],
+              sub: ['Poppins', 'Inter', 'sans-serif'],
+              sans: ['Inter', 'sans-serif'],
+            },
+          },
+        },
+      };
+    }
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #050505;
+      --bg-charcoal: #0A0A0A;
+      --bg-graphite: #121212;
+      --bg-glass: rgba(18, 18, 20, 0.72);
+      --bg-glass-strong: rgba(24, 24, 27, 0.88);
+      --border-hairline: rgba(255, 255, 255, 0.12);
+      --border-bright: rgba(255, 255, 255, 0.28);
+      --text-primary: #FFFFFF;
+      --text-bright: #F4F4F5;
+      --text-soft: #A1A1AA;
+      --text-muted: #71717A;
+      --font-display: 'Montserrat', 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-sub: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .font-sub { font-family: var(--font-sub); }
+    .font-sans { font-family: var(--font-sans); }
+
+    .container-shell {
+      width: 100%;
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    @media (min-width: 640px) {
+      .container-shell {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+    }
+
+    .bg-obsidian { background-color: #050505; }
+    .bg-charcoal { background-color: #0A0A0A; }
+    .bg-graphite { background-color: #121212; }
+    .text-silverBright { color: #F4F4F5; }
+    .text-silverSoft { color: #A1A1AA; }
+    .text-silverMuted { color: #71717A; }
+
+    .hero-spotlight {
+      position: relative;
+      background:
+        radial-gradient(circle at 75% 22%, rgba(255, 255, 255, 0.09), transparent 46%),
+        radial-gradient(circle at 18% 78%, rgba(255, 255, 255, 0.05), transparent 42%),
+        linear-gradient(180deg, #09090b 0%, #050505 100%);
+    }
+
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+    }
+
+    .glass-panel {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hairline);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+        0 18px 40px -18px rgba(0, 0, 0, 0.85);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-panel:hover {
+      border-color: var(--border-bright);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+        0 24px 48px -18px rgba(0, 0, 0, 0.95);
+    }
+
+    .product-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.12) brightness(0.92);
+      transition: transform 0.4s ease, filter 0.3s ease;
+    }
+
+    .product-card:hover .product-photo,
+    .gallery-card:hover .product-photo {
+      transform: scale(1.04);
+      filter: grayscale(100%) contrast(1.18) brightness(0.98);
+    }
+
+    .tt-emblem {
+      position: relative;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #1d1d21 0%, #070708 72%, #000000 100%);
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 0 0 3px rgba(161, 161, 170, 0.25),
+        0 10px 28px rgba(0, 0, 0, 0.85),
+        inset 0 0 16px rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .tt-emblem::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      pointer-events: none;
+    }
+
+    .tt-emblem-sm { width: 52px; height: 52px; padding: 4px; }
+    .tt-emblem-md { width: 76px; height: 76px; padding: 6px; }
+    .tt-emblem-lg { width: 104px; height: 104px; padding: 8px; }
+
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .status-beacon {
+      animation: pulseBeacon 2.2s ease-in-out infinite;
+    }
+
+    .command-dock {
+      background: rgba(8, 8, 10, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.92);
+      transition: padding 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .command-dock.is-scrolled {
+      background: rgba(5, 5, 7, 0.92);
+      border-bottom-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-pill-link {
+      position: relative;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9999px;
+      font-family: var(--font-sub);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #A1A1AA;
+      transition: color 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pill-link:hover {
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .command-search-shell {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .command-search-shell:focus-within {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.07);
+    }
+
+    .kbd-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.15rem 0.45rem;
+      border-radius: 0.4rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #D4D4D8;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      line-height: 1;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .btn-primary-light {
+      background-color: #FFFFFF;
+      color: #050505;
+      border: 1px solid #FFFFFF;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary-light:hover {
+      background-color: #E4E4E7;
+      transform: translateY(-1px);
+    }
+
+    .btn-glass {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-glass:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .pill-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: 9999px;
+      font-family: var(--font-sub);
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #D4D4D8;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .pill-btn:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .pill-btn.active {
+      background: #FFFFFF;
+      color: #050505;
+      border-color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .tab-btn {
+      padding: 0.55rem 1.05rem;
+      border-radius: 9999px;
+      font-family: var(--font-sub);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: #A1A1AA;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: #050505;
+      border-color: #FFFFFF;
+    }
+
+    .input-glass {
+      width: 100%;
+      background: rgba(10, 10, 12, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .input-glass:focus {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(18, 18, 22, 0.95);
+    }
+    .input-glass::placeholder {
+      color: #71717A;
+    }
+    select.input-glass option {
+      background-color: #111113;
+      color: #FFFFFF;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      background: #FFFFFF;
+      color: #050505;
+      padding: 0.7rem 1.35rem;
+      border-radius: 9999px;
+      font-family: var(--font-sub);
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .line-clamp-1 {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white antialiased selection:bg-white selection:text-black">
+
+  <!-- ===================================================================== -->
+  <!-- 1. CREATIVE COMMAND DOCK HEADER ARCHITECTURE                          -->
+  <!-- ===================================================================== -->
+  <!-- 1A. Top Showroom Micro-Ribbon (32px height) -->
+  <div class="h-8 bg-[#0A0A0A] border-b border-white/[0.08] text-[11px] font-sub text-silverSoft">
+    <div class="container-shell h-full flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-white status-beacon shrink-0" aria-hidden="true"></span>
+        <span class="truncate text-silverBright">
+          Rangpur Flagship • Shop 20 &amp; 22, Samabay Bank Computer Market • Open 10 AM – 8 PM
+        </span>
+      </div>
+      <div class="hidden md:flex items-center gap-4 shrink-0">
+        <span class="text-silverMuted">18-Point Lab Certified • Nationwide Courier</span>
+        <span class="text-white/20">|</span>
+        <a href="tel:+8801717340640" class="text-white hover:text-silverBright font-medium transition-colors">
+          Hotline: +880 1717-340640
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1B. Floating Frosted-Glass Main Command Dock -->
+  <header id="mainCommandDock" class="sticky top-0 z-40 command-dock">
+    <div id="commandDockInner" class="container-shell py-3 transition-all duration-200">
+      <div class="flex items-center justify-between gap-3 lg:gap-5">
+        <!-- Left Zone: Custom SVG Circular Monochrome techTitans Emblem + Flagship Label -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none shrink-0">
+          <svg
+            width="48"
+            height="48"
+            viewBox="0 0 120 120"
+            class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 transition-transform duration-300 group-hover:scale-105"
+            role="img"
+            aria-label="techTitans Your Trusted Destination Circular Emblem"
+          >
+            <defs>
+              <radialGradient id="ttOrbBg" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#222226" />
+                <stop offset="70%" stop-color="#09090B" />
+                <stop offset="100%" stop-color="#000000" />
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="60" r="57" fill="url(#ttOrbBg)" stroke="#FFFFFF" stroke-width="3.2" />
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#A1A1AA" stroke-opacity="0.55" stroke-width="1.3" />
+            <text
+              x="60"
+              y="58"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="Montserrat, Poppins, Inter, sans-serif"
+              font-weight="800"
+              font-size="18.5"
+              letter-spacing="-0.4"
+            >
+              techTitans
+            </text>
+            <text
+              x="60"
+              y="72"
+              text-anchor="middle"
+              fill="#D4D4D8"
+              font-family="Poppins, Inter, sans-serif"
+              font-weight="500"
+              font-size="7.4"
+              letter-spacing="0.2"
+            >
+              Your Trusted Destination
+            </text>
+          </svg>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">techTitans</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-sub font-bold uppercase tracking-[0.16em] bg-white/[0.08] border border-white/20 text-silverBright">
+                RANGPUR FLAGSHIP
+              </span>
+            </div>
+            <p class="text-[11px] text-silverSoft font-sub truncate">Your Trusted Destination</p>
+          </div>
+        </a>
+
+        <!-- Center Zone: Scannable Nav Pills + Integrated Command Search Trigger -->
+        <div class="hidden lg:flex items-center gap-3 flex-1 max-w-2xl mx-2">
+          <nav class="flex items-center gap-1" aria-label="Primary Navigation">
+            <a href="#catalog" class="nav-pill-link">Catalog</a>
+            <a href="#condition-lab" class="nav-pill-link">Condition Lab</a>
+            <a href="#corporate-quote" class="nav-pill-link">Bulk &amp; CCTV</a>
+            <a href="#showroom" class="nav-pill-link">Showroom</a>
+          </nav>
+
+          <div class="command-search-shell flex items-center gap-2 px-3.5 py-1.5 flex-1 min-w-[210px]">
+            <svg class="w-3.5 h-3.5 text-silverSoft shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              oninput="handleSearchInput(this.value)"
+              placeholder="Search laptops, ThinkPad, RTX, budget..."
+              class="w-full bg-transparent border-none text-xs text-white placeholder-[#71717A] focus:outline-none"
+              aria-label="Search hardware inventory"
+            />
+            <span class="kbd-badge shrink-0" title="Press Ctrl+K or / to search">⌘K</span>
+          </div>
+        </div>
+
+        <!-- Right Zone: Utility Cluster (Compare, Cart + Subtotal, WhatsApp Desk, Mobile Menu) -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="openCompareModal()"
+            class="btn-glass px-3 py-2 rounded-full text-xs font-sub font-medium inline-flex items-center gap-1.5 cursor-pointer"
+            title="Compare selected hardware side by side"
+          >
+            <span class="hidden sm:inline">Compare</span>
+            <span class="sm:hidden">Cmp</span>
+            <span id="compareHeaderCount" class="px-1.5 py-0.5 rounded-full bg-white text-black text-[10px] font-bold leading-none">0</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openCartDrawer()"
+            class="btn-glass px-3 py-2 rounded-full text-xs font-sub font-semibold inline-flex items-center gap-2 cursor-pointer"
+            title="Open Bag and 1-Page Checkout"
+          >
+            <svg class="w-3.5 h-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 7h12l-1 13H7L6 7z" />
+              <path d="M9 7V5a3 3 0 016 0v2" />
+            </svg>
+            <span class="hidden md:inline text-silverBright" id="cartHeaderSubtotal">৳0</span>
+            <span id="cartHeaderCount" class="px-1.5 py-0.5 rounded-full bg-white text-black text-[10px] font-bold leading-none">0</span>
+          </button>
+
+          <a
+            href="https://wa.me/8801717340640?text=Hello%20techTitans%20Rangpur%2C%20I%20would%20like%20to%20consult%20on%20available%20laptops%20and%20hardware."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary-light px-3.5 sm:px-4 py-2 rounded-full text-xs font-sub font-bold inline-flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+            </svg>
+            <span class="hidden sm:inline">WhatsApp Desk</span>
+            <span class="sm:hidden">Consult</span>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            onclick="openMobileNavDrawer()"
+            class="lg:hidden btn-glass w-9 h-9 rounded-full inline-flex items-center justify-center cursor-pointer"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+          >
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Compact Search Row (visible below lg) -->
+      <div class="mt-2.5 lg:hidden">
+        <div class="command-search-shell flex items-center gap-2 px-3.5 py-1.5">
+          <svg class="w-3.5 h-3.5 text-silverSoft shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input
+            id="mobileTopSearchInput"
+            type="search"
+            oninput="handleSearchInput(this.value)"
+            placeholder="Search laptops, ThinkPad, RTX, budget..."
+            class="w-full bg-transparent border-none text-xs text-white placeholder-[#71717A] focus:outline-none"
+            aria-label="Search hardware inventory on mobile"
+          />
+          <span class="kbd-badge shrink-0">/</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1C. Secondary Department & Condition Strip -->
+    <div class="border-t border-white/[0.08] bg-black/55">
+      <div class="container-shell py-2 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+        <!-- Left: Quick Condition Mode Pills -->
+        <div id="headerConditionPills" class="flex items-center gap-1.5 shrink-0">
+          <span class="text-[10px] font-sub uppercase tracking-[0.14em] text-silverMuted mr-1 hidden sm:inline">Condition:</span>
+          <button type="button" data-cond="ALL" onclick="selectCondition('ALL', true)" class="pill-btn active">All Units</button>
+          <button type="button" data-cond="BRAND NEW" onclick="selectCondition('BRAND NEW', true)" class="pill-btn">Brand New Sealed</button>
+          <button type="button" data-cond="RECONDITIONED" onclick="selectCondition('RECONDITIONED', true)" class="pill-btn">Reconditioned Grade A+</button>
+        </div>
+
+        <!-- Right: Department Quick-Jump Pills -->
+        <div id="quickCategoryPills" class="flex items-center gap-1.5 shrink-0">
+          <span class="text-[10px] font-sub uppercase tracking-[0.14em] text-silverMuted mr-1 hidden xl:inline">Departments:</span>
+          <button type="button" data-dept="ALL" onclick="selectDepartment('ALL', true)" class="pill-btn active">All</button>
+          <button type="button" data-dept="Business & ThinkPad/EliteBook" onclick="selectDepartment('Business & ThinkPad/EliteBook', true)" class="pill-btn">Business &amp; ThinkPad</button>
+          <button type="button" data-dept="Gaming & Creator" onclick="selectDepartment('Gaming & Creator', true)" class="pill-btn">Gaming &amp; Creator</button>
+          <button type="button" data-dept="Laptops" onclick="selectDepartment('Laptops', true)" class="pill-btn">Ultrabooks</button>
+          <button type="button" data-dept="CCTV & Networking" onclick="selectDepartment('CCTV & Networking', true)" class="pill-btn">Accessories &amp; CCTV</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Height Frosted-Glass Navigation Sheet -->
+  <div id="mobileNavBackdrop" class="drawer-backdrop hidden lg:hidden" onclick="closeMobileNavDrawer()"></div>
+  <aside
+    id="mobileNavDrawer"
+    aria-label="Mobile Navigation Sheet"
+    class="fixed top-0 left-0 z-[75] h-full w-full max-w-sm bg-[#08080a]/95 backdrop-blur-2xl border-r border-white/15 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col lg:hidden"
+  >
+    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="tt-emblem tt-emblem-sm" aria-hidden="true">
+          <span class="font-display font-extrabold text-[8.5px] leading-none text-white">techTitans</span>
+          <span class="text-[5px] text-silverSoft mt-0.5">Your Trusted Destination</span>
+        </div>
+        <div>
+          <div class="font-display font-extrabold text-base text-white">techTitans</div>
+          <div class="text-[10px] font-sub uppercase tracking-wider text-silverSoft">Rangpur Flagship Menu</div>
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="closeMobileNavDrawer()"
+        class="w-9 h-9 rounded-full border border-white/15 hover:bg-white hover:text-black text-white text-sm font-bold flex items-center justify-center cursor-pointer"
+        aria-label="Close mobile menu"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+      <div>
+        <label for="mobileSheetSearch" class="block text-[10px] font-sub uppercase tracking-widest text-silverMuted mb-2">
+          Instant Inventory Search
+        </label>
+        <input
+          id="mobileSheetSearch"
+          type="search"
+          oninput="handleSearchInput(this.value)"
+          placeholder="ThinkPad, EliteBook, MacBook, CCTV..."
+          class="input-glass"
+        />
+      </div>
+
+      <div>
+        <span class="block text-[10px] font-sub uppercase tracking-widest text-silverMuted mb-2.5">
+          Condition Quick-Filters
+        </span>
+        <div class="grid grid-cols-1 gap-2">
+          <button
+            type="button"
+            onclick="selectCondition('ALL', true); closeMobileNavDrawer();"
+            class="btn-glass w-full py-2.5 px-4 rounded-xl text-left text-xs font-sub font-semibold flex items-center justify-between cursor-pointer"
+          >
+            <span>All Showroom Inventory (12)</span>
+            <span>→</span>
+          </button>
+          <button
+            type="button"
+            onclick="selectCondition('BRAND NEW', true); closeMobileNavDrawer();"
+            class="btn-glass w-full py-2.5 px-4 rounded-xl text-left text-xs font-sub font-semibold flex items-center justify-between cursor-pointer"
+          >
+            <span>Brand New (Factory Sealed)</span>
+            <span>→</span>
+          </button>
+          <button
+            type="button"
+            onclick="selectCondition('RECONDITIONED', true); closeMobileNavDrawer();"
+            class="btn-glass w-full py-2.5 px-4 rounded-xl text-left text-xs font-sub font-semibold flex items-center justify-between cursor-pointer"
+          >
+            <span>Reconditioned (18-Point Grade A+)</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="space-y-1.5 border-t border-white/10 pt-4" aria-label="Mobile Section Links">
+        <a href="#catalog" onclick="closeMobileNavDrawer()" class="block py-2.5 px-3 rounded-xl hover:bg-white/[0.06] font-display font-bold text-sm text-white">
+          Verified Catalog
+        </a>
+        <a href="#laptop-gallery" onclick="closeMobileNavDrawer()" class="block py-2.5 px-3 rounded-xl hover:bg-white/[0.06] font-display font-bold text-sm text-white">
+          Laptop Bench Lineup
+        </a>
+        <a href="#condition-lab" onclick="closeMobileNavDrawer()" class="block py-2.5 px-3 rounded-xl hover:bg-white/[0.06] font-display font-bold text-sm text-white">
+          Condition &amp; Grading Lab
+        </a>
+        <a href="#corporate-quote" onclick="closeMobileNavDrawer()" class="block py-2.5 px-3 rounded-xl hover:bg-white/[0.06] font-display font-bold text-sm text-white">
+          Bulk &amp; CCTV Quote
+        </a>
+        <a href="#showroom" onclick="closeMobileNavDrawer()" class="block py-2.5 px-3 rounded-xl hover:bg-white/[0.06] font-display font-bold text-sm text-white">
+          Rangpur Showroom Directions
+        </a>
+      </nav>
+
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4 space-y-2 text-xs text-silverSoft">
+        <p class="font-display font-bold text-white">Showroom Location</p>
+        <p>Shop No. 20 &amp; 22, Samabay Bank Computer Market, Rangpur</p>
+        <p>Open Sat – Thu • 10:00 AM – 8:00 PM</p>
+      </div>
+    </div>
+
+    <div class="p-5 border-t border-white/10 space-y-2">
+      <a
+        href="https://wa.me/8801717340640?text=Hello%20techTitans%20Rangpur%2C%20I%20need%20assistance%20from%20your%20showroom%20desk."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary-light w-full py-3 rounded-full font-sub font-bold text-xs uppercase tracking-wider text-center block"
+      >
+        Chat on WhatsApp (+880 1717-340640)
+      </a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION & LIVE CONDITION TELEMETRY CARD                       -->
+    <!-- ===================================================================== -->
+    <section class="hero-spotlight border-b border-white/10 py-12 sm:py-16 lg:py-20">
+      <div class="hero-grid-overlay"></div>
+      <div class="container-shell relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Hero Editorial Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel text-[11px] font-sub uppercase tracking-[0.14em] text-silverBright">
+                <span class="w-2 h-2 rounded-full bg-white status-beacon inline-block"></span>
+                <span>Shop No. 20 &amp; 22, Samabay Bank Computer Market, Rangpur</span>
+              </div>
+              <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/15 text-[10px] font-sub font-semibold uppercase tracking-[0.18em] text-silverSoft">
+                North Bengal Flagship
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.65rem] leading-[1.04] tracking-tight text-white">
+                Monochrome Precision.<br />
+                <span class="bg-gradient-to-r from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent">
+                  Zero Condition Guesswork.
+                </span>
+              </h1>
+            </div>
+
+            <p class="text-sm sm:text-base text-silverSoft max-w-2xl leading-relaxed">
+              Verified <strong class="text-white font-semibold">Brand New</strong> factory-sealed systems and <strong class="text-white font-semibold">18-Point Lab-Certified Reconditioned</strong> business &amp; creator laptops in Rangpur. Transparent battery health, honest grading, fast 1-page checkout, and direct WhatsApp desk support.
+            </p>
+
+            <!-- Hero Primary & Secondary CTAs -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#catalog" class="btn-primary-light px-6 py-3.5 rounded-full font-sub font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-[0_10px_30px_-8px_rgba(255,255,255,0.45)]">
+                <span>Explore 12 Verified Units</span>
+                <span>↓</span>
+              </a>
+              <a href="#corporate-quote" class="btn-glass px-5 py-3.5 rounded-full font-sub font-semibold text-xs sm:text-sm inline-flex items-center gap-2">
+                <span>Request Bulk / CCTV Quote</span>
+              </a>
+              <a
+                href="https://wa.me/8801717340640?text=Hello%20techTitans%2C%20I%20need%20help%20choosing%20a%20laptop%20in%20Rangpur."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-glass px-5 py-3.5 rounded-full font-sub font-semibold text-xs sm:text-sm inline-flex items-center gap-2"
+              >
+                <span>Chat on WhatsApp</span>
+              </a>
+            </div>
+
+            <!-- Key Trust Metrics -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-3 max-w-2xl">
+              <div class="glass-panel rounded-2xl p-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-extrabold text-lg sm:text-2xl text-white">18-Point</span>
+                  <span class="text-[10px] font-mono text-silverMuted">LAB</span>
+                </div>
+                <div class="text-[11px] text-silverSoft font-sub mt-1">Bench &amp; Battery Audit</div>
+              </div>
+              <div class="glass-panel rounded-2xl p-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-extrabold text-lg sm:text-2xl text-white">100% Clear</span>
+                  <span class="text-[10px] font-mono text-silverMuted">SKU</span>
+                </div>
+                <div class="text-[11px] text-silverSoft font-sub mt-1">New vs. Reconditioned</div>
+              </div>
+              <div class="glass-panel rounded-2xl p-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-extrabold text-lg sm:text-2xl text-white">Rangpur</span>
+                  <span class="text-[10px] font-mono text-silverMuted">20&amp;22</span>
+                </div>
+                <div class="text-[11px] text-silverSoft font-sub mt-1">Same-Day Walk-In Desk</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Hero Live Telemetry & Condition Transparency Card -->
+          <div class="lg:col-span-5">
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-5 border-white/20">
+              <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-4">
+                <div>
+                  <span class="text-[10px] font-sub uppercase tracking-[0.18em] text-silverMuted">Live Showroom Telemetry</span>
+                  <h2 class="font-display font-bold text-lg text-white mt-0.5">Condition Transparency Report</h2>
+                </div>
+                <div class="inline-flex rounded-full bg-black/80 p-1 border border-white/15 shrink-0">
+                  <button
+                    type="button"
+                    id="telemetryBtnRecond"
+                    onclick="setTelemetryMode('RECONDITIONED')"
+                    class="px-3 py-1 rounded-full text-[11px] font-sub font-semibold bg-white text-black cursor-pointer transition-all whitespace-nowrap"
+                  >
+                    Recond A+
+                  </button>
+                  <button
+                    type="button"
+                    id="telemetryBtnNew"
+                    onclick="setTelemetryMode('BRAND NEW')"
+                    class="px-3 py-1 rounded-full text-[11px] font-sub font-semibold text-silverSoft hover:text-white cursor-pointer transition-all whitespace-nowrap"
+                  >
+                    Brand New
+                  </button>
+                </div>
+              </div>
+
+              <!-- Preview Image Window -->
+              <div class="relative h-48 rounded-2xl overflow-hidden border border-white/15 bg-black flex items-center justify-center">
+                <div id="telemetryFallback" class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true"></div>
+                <img
+                  id="telemetryImage"
+                  src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                  alt="techTitans verified showroom hardware"
+                  class="product-photo relative z-10 w-full h-full object-cover"
+                  onerror="this.remove()"
+                />
+                <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black via-black/80 to-transparent p-3.5 flex items-end justify-between gap-2">
+                  <div class="min-w-0">
+                    <span id="telemetryTag" class="text-[10px] font-sub uppercase tracking-wider px-2 py-0.5 rounded bg-white text-black font-bold">
+                      GRADE A+ VERIFIED
+                    </span>
+                    <p id="telemetryModel" class="font-display font-bold text-sm text-white mt-1 truncate">
+                      ThinkPad T14 Gen 2 · EliteBook 840 G8
+                    </p>
+                  </div>
+                  <span id="telemetryBattery" class="font-mono text-xs text-silverBright shrink-0">89%–95% Health</span>
+                </div>
+              </div>
+
+              <!-- Telemetry Diagnostics Readout -->
+              <div id="telemetrySpecsList" class="space-y-2.5 text-xs">
+                <div class="flex items-center justify-between py-2 border-b border-white/10">
+                  <span class="text-silverSoft">Chassis &amp; Hinge Inspection</span>
+                  <span class="font-semibold text-white">Zero Cracks · Tested Torque</span>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-white/10">
+                  <span class="text-silverSoft">NVMe SSD &amp; RAM Stress</span>
+                  <span class="font-semibold text-white">SMART Passed · Dual-Channel OK</span>
+                </div>
+                <div class="flex items-center justify-between py-2">
+                  <span class="text-silverSoft">Replacement &amp; Service Cover</span>
+                  <span class="font-semibold text-white">15-Day Replacement + 2-Yr Service</span>
+                </div>
+              </div>
+
+              <div class="pt-1 flex items-center justify-between gap-3">
+                <span class="text-[11px] text-silverMuted">Walk in or order with 1-page checkout</span>
+                <a href="#catalog" class="text-xs font-sub font-semibold text-white underline underline-offset-4 hover:text-silverBright">
+                  Browse Stock →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Buyer Finder Strip -->
+        <div class="mt-10 glass-panel rounded-2xl p-4 sm:p-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+            <div>
+              <label for="finderBrand" class="block text-[11px] font-sub uppercase tracking-wider text-silverSoft mb-1.5">
+                Preferred Brand
+              </label>
+              <select id="finderBrand" class="input-glass">
+                <option value="ALL">All Brands</option>
+                <option value="Lenovo">Lenovo</option>
+                <option value="HP">HP</option>
+                <option value="Dell">Dell</option>
+                <option value="Apple">Apple</option>
+                <option value="techTitans">techTitans</option>
+                <option value="Hikvision">Hikvision</option>
+              </select>
+            </div>
+            <div>
+              <label for="finderCondition" class="block text-[11px] font-sub uppercase tracking-wider text-silverSoft mb-1.5">
+                Condition Tier
+              </label>
+              <select id="finderCondition" class="input-glass">
+                <option value="ALL">All Conditions</option>
+                <option value="BRAND NEW">Brand New (Sealed / Official)</option>
+                <option value="RECONDITIONED">Reconditioned (Grade A+)</option>
+              </select>
+            </div>
+            <div>
+              <label for="finderBudget" class="block text-[11px] font-sub uppercase tracking-wider text-silverSoft mb-1.5">
+                Budget Range (BDT ৳)
+              </label>
+              <select id="finderBudget" class="input-glass">
+                <option value="ALL">Any Budget</option>
+                <option value="UNDER_40K">Under ৳40,000</option>
+                <option value="40K_65K">৳40,000 – ৳65,000</option>
+                <option value="ABOVE_65K">Above ৳65,000</option>
+              </select>
+            </div>
+            <div class="flex gap-2">
+              <button
+                type="button"
+                onclick="applyQuickFinder()"
+                class="btn-primary-light w-full py-2.5 px-4 rounded-xl font-sub font-bold text-xs uppercase tracking-wider cursor-pointer"
+              >
+                Find Matches
+              </button>
+              <button
+                type="button"
+                onclick="resetFilters()"
+                class="btn-glass py-2.5 px-3.5 rounded-xl font-sub font-semibold text-xs cursor-pointer"
+                title="Reset filters"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Instant Finder Spotlight & Match Cards (Directly Below Find Matches) -->
+          <div class="mt-5 pt-5 border-t border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                <span id="finderSpotlightHeading" class="font-sub text-[11px] font-semibold uppercase tracking-[0.16em] text-silverBright">
+                  Featured Showroom Picks · Instant Match Preview
+                </span>
+              </div>
+              <a href="#catalog" class="text-[11px] font-sub text-silverSoft hover:text-white underline underline-offset-4">
+                View All 12 Units ↓
+              </a>
+            </div>
+            <div id="finderResultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <!-- Populated immediately via renderFinderResults() -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. FILTERABLE CATALOG & SHOWROOM LAPTOP GALLERY (12 UNITS ON LOAD)    -->
+    <!-- ===================================================================== -->
+    <section id="catalog" class="py-14 sm:py-16 bg-obsidian border-b border-white/10">
+      <div class="container-shell">
+        <!-- Section Header & Collection Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-sub text-xs font-semibold uppercase tracking-[0.2em] text-silverMuted">
+              Verified Showroom Inventory
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight mt-1">
+              Laptops, Workstations &amp; Hardware
+            </h2>
+          </div>
+
+          <div id="collectionTabs" class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-col="ALL" onclick="selectCollection('ALL')" class="tab-btn active">All Featured</button>
+            <button type="button" data-col="NEW ARRIVALS" onclick="selectCollection('NEW ARRIVALS')" class="tab-btn">New Arrivals</button>
+            <button type="button" data-col="BEST SELLERS" onclick="selectCollection('BEST SELLERS')" class="tab-btn">Best Sellers</button>
+            <button type="button" data-col="BUSINESS & PRO" onclick="selectCollection('BUSINESS & PRO')" class="tab-btn">Business &amp; Pro</button>
+            <button type="button" data-col="ACCESSORIES & GEAR" onclick="selectCollection('ACCESSORIES & GEAR')" class="tab-btn">Monitors &amp; CCTV</button>
+          </div>
+        </div>
+
+        <!-- Condition & Use-Case Filter Bar -->
+        <div class="glass-panel rounded-2xl p-4 mb-8 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <!-- Condition Filter -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-sub uppercase tracking-wider text-silverMuted mr-1">Condition:</span>
+              <button type="button" data-cond="ALL" onclick="selectCondition('ALL')" class="pill-btn active">All</button>
+              <button type="button" data-cond="BRAND NEW" onclick="selectCondition('BRAND NEW')" class="pill-btn">Brand New</button>
+              <button type="button" data-cond="RECONDITIONED" onclick="selectCondition('RECONDITIONED')" class="pill-btn">Reconditioned</button>
+            </div>
+
+            <!-- Use-Case Filter -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-sub uppercase tracking-wider text-silverMuted mr-1">Use Case:</span>
+              <button type="button" data-use="ALL" onclick="selectUseCase('ALL')" class="pill-btn active">All</button>
+              <button type="button" data-use="Business" onclick="selectUseCase('Business')" class="pill-btn">Business</button>
+              <button type="button" data-use="Student" onclick="selectUseCase('Student')" class="pill-btn">Student</button>
+              <button type="button" data-use="Creator & Dev" onclick="selectUseCase('Creator & Dev')" class="pill-btn">Creator &amp; Dev</button>
+              <button type="button" data-use="CCTV & Networking" onclick="selectUseCase('CCTV & Networking')" class="pill-btn">CCTV &amp; Net</button>
+            </div>
+          </div>
+
+          <!-- Active Count & Reset Bar -->
+          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-sub">
+            <span id="catalogCountLabel" class="px-3.5 py-1.5 rounded-full bg-white text-black font-bold">
+              Showing 12 of 12 units
+            </span>
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                onclick="openCompareModal()"
+                class="text-silverBright hover:text-white underline underline-offset-4 cursor-pointer"
+              >
+                Compare Selected (<span id="compareInlineCount">0</span>/3)
+              </button>
+              <button
+                type="button"
+                onclick="resetFilters()"
+                class="text-silverSoft hover:text-white cursor-pointer"
+              >
+                Reset Filters
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12-Item Catalog Grid -->
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <!-- Populated immediately via renderCatalog() -->
+        </div>
+
+        <!-- Empty State (Shown only when filters match 0 items) -->
+        <div id="emptyCatalogState" class="hidden glass-panel rounded-3xl p-12 text-center mt-6">
+          <p class="font-display font-bold text-xl text-white">No hardware matches that exact filter combination.</p>
+          <p class="text-sm text-silverSoft mt-2 max-w-md mx-auto">
+            Reset your filters or message our Rangpur showroom directly—we source custom configurations on request.
+          </p>
+          <button
+            type="button"
+            onclick="resetFilters()"
+            class="btn-primary-light mt-6 px-6 py-3 rounded-full font-sub font-bold text-xs uppercase tracking-wider cursor-pointer"
+          >
+            Show All 12 Units
+          </button>
+        </div>
+
+        <!-- Dedicated Laptop Showcase Gallery -->
+        <div id="laptop-gallery" class="mt-16 pt-12 border-t border-white/10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="font-sub text-xs font-semibold uppercase tracking-[0.2em] text-silverMuted">
+                Visual Bench &amp; Chassis Lineup
+              </span>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight mt-1">
+                Featured Laptop Lineup &amp; Angle Switcher
+              </h3>
+            </div>
+            <p class="text-xs sm:text-sm text-silverSoft max-w-md">
+              Every laptop card includes instant monochrome photo styling and automatic inline vector chassis fallback if any image fails to load.
+            </p>
+          </div>
+
+          <div id="laptopGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated immediately via renderLaptopGallery() -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. CONDITION LAB: 18-POINT INSPECTION VS SEALED RETAIL                -->
+    <!-- ===================================================================== -->
+    <section id="condition-lab" class="py-14 sm:py-16 bg-charcoal border-b border-white/10">
+      <div class="container-shell">
+        <div class="max-w-2xl mb-8">
+          <span class="font-sub text-xs font-semibold uppercase tracking-[0.2em] text-silverMuted">
+            Transparent Grading Standard
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight mt-1">
+            18-Point Lab Inspection vs. Factory Sealed Retail
+          </h2>
+          <p class="text-sm text-silverSoft mt-2">
+            Switch between both standards to see how techTitans verifies every machine before it reaches your desk in Rangpur or anywhere in Bangladesh.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 mb-6">
+          <button type="button" id="tabGradeRecond" onclick="switchGradingTab('RECOND')" class="tab-btn active">
+            18-Point Reconditioned (Grade A+)
+          </button>
+          <button type="button" id="tabGradeNew" onclick="switchGradingTab('NEW')" class="tab-btn">
+            Brand New (Factory Sealed)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Card A: Reconditioned 18-Point Audit -->
+          <div id="cardGradeRecond" class="glass-panel rounded-3xl p-6 border-white/30">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+              <div>
+                <span class="text-[10px] font-sub uppercase tracking-widest text-silverSoft">Business &amp; Workstation Class</span>
+                <h3 class="font-display font-bold text-xl text-white mt-0.5">18-Point Lab-Certified Reconditioned</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white text-black font-sub font-bold text-[10px] uppercase">Grade A+</span>
+            </div>
+            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-silverBright">
+              <li class="flex items-start gap-2.5"><span class="text-white font-bold">✓</span><span>Display panel checked for dead pixels, pressure spots, backlight bleed, and anti-glare wear.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-white font-bold">✓</span><span>Battery cycle count and health verified; hinge tension, TrackPoint/touchpad, ports, and Wi-Fi/Bluetooth tested.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-white font-bold">✓</span><span>NVMe SSD health and thermal paste/fan acoustics audited under sustained load.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-white font-bold">✓</span><span>Backed by techTitans <strong class="text-white">15-Day Replacement Guarantee + 2-Year Service Support</strong>.</span></li>
+            </ul>
+          </div>
+
+          <!-- Card B: Brand New Sealed Retail -->
+          <div id="cardGradeNew" class="glass-panel rounded-3xl p-6">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+              <div>
+                <span class="text-[10px] font-sub uppercase tracking-widest text-silverSoft">Retail Boxed &amp; Official</span>
+                <h3 class="font-display font-bold text-xl text-white mt-0.5">Brand New Factory-Sealed Hardware</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full border border-white/30 text-white font-sub font-bold text-[10px] uppercase">Sealed Box</span>
+            </div>
+            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-silverBright">
+              <li class="flex items-start gap-2.5"><span class="text-white font-bold">✓</span><span>Unopened manufacturer packaging, original serial/IMEI verification, and full factory accessories.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-white font-bold">✓</span><span>100% virgin battery capacity and unpowered NVMe/storage endurance.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-white font-bold">✓</span><span>Includes official brand or authorized distributor warranty as listed per product SKU.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-white font-bold">✓</span><span>Ideal for corporate procurement, surveillance deployments, and buyers seeking factory-fresh boxes.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. INSTITUTIONAL, BULK & CCTV QUOTE REQUEST FORM                      -->
+    <!-- ===================================================================== -->
+    <section id="corporate-quote" class="py-14 sm:py-16 bg-obsidian border-b border-white/10">
+      <div class="container-shell">
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="font-sub text-xs font-semibold uppercase tracking-[0.2em] text-silverMuted">
+              B2B, Campus &amp; Surveillance
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
+              Bulk Laptops, Office Desktops &amp; CCTV Quotes
+            </h2>
+            <p class="text-sm text-silverSoft leading-relaxed">
+              Equipping an office, coaching center, shop, or residence in Rangpur or across North Bengal? Submit your requirement to generate an instant structured quote summary and send it directly via WhatsApp.
+            </p>
+            <div class="pt-2 space-y-2 text-xs text-silverBright border-t border-white/10">
+              <div>• Custom RAM / SSD upgrades before delivery</div>
+              <div>• Hikvision / DVR / NVR surveillance &amp; cabling planning</div>
+              <div>• Direct desk: <strong class="text-white">+880 1717-340640</strong></div>
+            </div>
+          </div>
+
+          <form id="quoteForm" onsubmit="handleQuoteSubmit(event)" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="quoteName" class="block text-xs font-sub text-silverSoft mb-1.5">Your Name / Organization *</label>
+              <input id="quoteName" type="text" required placeholder="e.g., North Bengal Traders" class="input-glass" />
+            </div>
+            <div>
+              <label for="quotePhone" class="block text-xs font-sub text-silverSoft mb-1.5">Phone / WhatsApp *</label>
+              <input id="quotePhone" type="tel" required placeholder="017XXXXXXXX" class="input-glass" />
+            </div>
+            <div>
+              <label for="quoteCategory" class="block text-xs font-sub text-silverSoft mb-1.5">Requirement Type</label>
+              <select id="quoteCategory" class="input-glass">
+                <option value="Business & Office Laptops">Business &amp; Office Laptops</option>
+                <option value="CCTV & Security Cameras">CCTV &amp; Security Cameras</option>
+                <option value="Custom Desktop Workstations">Custom Desktop Workstations</option>
+                <option value="Monitors & Networking Gear">Monitors &amp; Networking Gear</option>
+              </select>
+            </div>
+            <div>
+              <label for="quoteQty" class="block text-xs font-sub text-silverSoft mb-1.5">Estimated Quantity</label>
+              <input id="quoteQty" type="number" min="1" value="5" class="input-glass" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="quoteNotes" class="block text-xs font-sub text-silverSoft mb-1.5">Specs, Budget or Site Notes</label>
+              <textarea id="quoteNotes" rows="3" placeholder="e.g., 5x Core i5 16GB/512GB laptops + 8CH CCTV setup in Rangpur..." class="input-glass"></textarea>
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button type="submit" class="btn-primary-light px-6 py-3 rounded-full font-sub font-bold text-xs uppercase tracking-wider cursor-pointer">
+                Generate Quote &amp; Open WhatsApp
+              </button>
+              <span id="quoteConfirmation" class="text-xs text-silverBright"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 7. RANGPUR SHOWROOM FOOTER                                            -->
+  <!-- ===================================================================== -->
+  <footer id="showroom" class="bg-charcoal pt-12 pb-10">
+    <div class="container-shell">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="tt-emblem tt-emblem-md" aria-hidden="true">
+              <span class="font-display font-extrabold text-xs leading-none tracking-tight text-white">
+                tech<span class="font-semibold text-silverBright">Titans</span>
+              </span>
+              <span class="text-[7px] leading-tight text-silverSoft mt-1 font-medium">
+                Your Trusted Destination
+              </span>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl text-white">techTitans</div>
+              <div class="text-xs font-sub text-silverSoft">Your Trusted Destination · Monochrome Tech Showroom</div>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-silverSoft max-w-md leading-relaxed">
+            Visit <strong class="text-white">Shop No. 20 &amp; 22, Samabay Bank Computer Market, Rangpur</strong> for transparent hardware grading, hands-on inspection, and dependable after-sales support.
+          </p>
+        </div>
+
+        <div class="space-y-2 text-xs text-silverSoft">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-3">Showroom &amp; Contact</h4>
+          <p class="text-white font-medium">Shop No. 20 &amp; 22, Samabay Bank Computer Market</p>
+          <p>Rangpur, Bangladesh</p>
+          <p>Hotline / WhatsApp: <a href="tel:+8801717340640" class="text-white hover:underline">+880 1717-340640</a></p>
+          <p>Hours: Sat – Thu, 10:00 AM – 8:30 PM</p>
+        </div>
+
+        <div class="space-y-2 text-xs text-silverSoft">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-3">Quick Actions</h4>
+          <div class="flex flex-col items-start gap-2">
+            <a href="#catalog" class="hover:text-white transition-colors">Browse All 12 Units</a>
+            <button type="button" onclick="openCompareModal()" class="hover:text-white transition-colors cursor-pointer">Open Side-by-Side Compare</button>
+            <button type="button" onclick="openCartDrawer()" class="hover:text-white transition-colors cursor-pointer">Open Cart &amp; 1-Page Checkout</button>
+            <a
+              href="https://wa.me/8801717340640?text=Hello%20techTitans%20Rangpur%2C%20I%20would%20like%20showroom%20directions%20and%20stock%20details."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-white underline underline-offset-4 hover:text-silverBright"
+            >
+              Message Rangpur Desk on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-silverMuted">
+        <p>© <span id="currentYear">2026</span> techTitans. All rights reserved. Your Trusted Destination.</p>
+        <p>Monochrome Hardware Showroom · Rangpur, Bangladesh</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 8. SLIDE-OVER CART & 1-PAGE CHECKOUT DRAWER                           -->
+  <!-- ===================================================================== -->
+  <div id="cartDrawerBackdrop" class="drawer-backdrop hidden" onclick="closeCartDrawer()"></div>
+  <aside
+    id="cartDrawer"
+    aria-label="Shopping Bag and 1-Page Checkout"
+    class="fixed top-0 right-0 z-[70] h-full w-full max-w-md bg-[#09090b] border-l border-white/15 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <span class="text-[10px] font-sub uppercase tracking-widest text-silverMuted">techTitans Express</span>
+        <h3 class="font-display font-bold text-lg text-white">Your Bag &amp; 1-Page Checkout</h3>
+      </div>
+      <button
+        type="button"
+        onclick="closeCartDrawer()"
+        class="w-9 h-9 rounded-full border border-white/15 hover:bg-white hover:text-black text-white text-sm font-bold flex items-center justify-center cursor-pointer transition-colors"
+        aria-label="Close checkout drawer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- Cart Items Container -->
+      <div id="cartItemsContainer" class="space-y-3"></div>
+
+      <!-- 1-Page Checkout Form -->
+      <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)" class="pt-4 border-t border-white/10 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Customer &amp; Delivery Details</h4>
+          <span id="cartSubtotalLabel" class="font-display font-extrabold text-base text-white">৳0</span>
+        </div>
+
+        <div>
+          <label for="custName" class="block text-xs font-sub text-silverSoft mb-1">Full Name *</label>
+          <input id="custName" type="text" required placeholder="Your full name" class="input-glass" />
+        </div>
+
+        <div>
+          <label for="custPhone" class="block text-xs font-sub text-silverSoft mb-1">Mobile / WhatsApp Number *</label>
+          <input id="custPhone" type="tel" required placeholder="017XXXXXXXX" class="input-glass" />
+        </div>
+
+        <div>
+          <label for="custCity" class="block text-xs font-sub text-silverSoft mb-1">Delivery / Pickup Mode</label>
+          <select id="custCity" class="input-glass">
+            <option value="Rangpur Showroom Pickup (Shops 20 & 22)">Rangpur Showroom Pickup (Shops 20 &amp; 22)</option>
+            <option value="Rangpur Sadar Local Delivery">Rangpur Sadar Local Delivery</option>
+            <option value="North Bengal / Courier Delivery (BD)">North Bengal / Courier Delivery (BD)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="custAddress" class="block text-xs font-sub text-silverSoft mb-1">Address / Notes</label>
+          <input id="custAddress" type="text" placeholder="Street, Thana, or preferred inspection slot" class="input-glass" />
+        </div>
+
+        <div>
+          <span class="block text-xs font-sub text-silverSoft mb-1.5">Payment Method</span>
+          <div class="grid grid-cols-2 gap-2 text-xs font-sub">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-white/15 bg-white/[0.03] cursor-pointer">
+              <input type="radio" name="payMethod" value="Cash on Delivery (COD)" checked />
+              <span>Cash on Delivery</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-white/15 bg-white/[0.03] cursor-pointer">
+              <input type="radio" name="payMethod" value="Store Pickup Pay" />
+              <span>Store Pickup</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-white/15 bg-white/[0.03] cursor-pointer">
+              <input type="radio" name="payMethod" value="bKash" />
+              <span>bKash</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-white/15 bg-white/[0.03] cursor-pointer">
+              <input type="radio" name="payMethod" value="Nagad" />
+              <span>Nagad</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2 pt-2">
+          <button type="submit" class="btn-primary-light w-full py-3 rounded-full font-sub font-bold text-xs uppercase tracking-wider cursor-pointer">
+            Confirm Order Summary
+          </button>
+          <button
+            type="button"
+            onclick="orderViaWhatsAppFromCart()"
+            class="btn-glass w-full py-3 rounded-full font-sub font-semibold text-xs uppercase tracking-wider cursor-pointer"
+          >
+            Send Order Directly via WhatsApp
+          </button>
+        </div>
+
+        <div id="checkoutStatusBox" class="hidden p-3.5 rounded-2xl border border-white/25 bg-white/[0.06] text-xs text-silverBright space-y-1"></div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 9. SIDE-BY-SIDE COMPARE MODAL (UP TO 3 ITEMS)                         -->
+  <!-- ===================================================================== -->
+  <div id="compareModal" class="drawer-backdrop hidden items-center justify-center p-4" onclick="closeCompareModal(event)">
+    <div class="glass-panel bg-[#0b0b0d] rounded-3xl max-w-4xl w-full max-h-[88vh] overflow-y-auto p-6" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <span class="text-[10px] font-sub uppercase tracking-widest text-silverMuted">Spec &amp; Condition Matrix</span>
+          <h3 class="font-display font-bold text-xl text-white">Side-by-Side Hardware Compare (Up to 3)</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="clearCompareList()" class="btn-glass px-3 py-1.5 rounded-full text-xs font-sub cursor-pointer">
+            Clear All
+          </button>
+          <button
+            type="button"
+            onclick="hideCompareModal()"
+            class="w-9 h-9 rounded-full border border-white/15 hover:bg-white hover:text-black text-white text-sm font-bold flex items-center justify-center cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="compareModalBody" class="mt-5"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast-banner opacity-0 translate-y-2" role="status" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 10. APPLICATION STATE, 12-ITEM INVENTORY & INTERACTIVITY SCRIPT        -->
+  <!-- ===================================================================== -->
+  <script>
+    const WHATSAPP_NUMBER = '8801717340640';
+
+    const PRODUCTS = [
+      {
+        id: 'tt-t14-g2',
+        sku: 'TT-LNV-T14G2',
+        brand: 'Lenovo',
+        department: 'Business & ThinkPad/EliteBook',
+        collection: 'BEST SELLERS',
+        name: 'Lenovo ThinkPad T14 Gen 2',
+        condition: 'RECONDITIONED',
+        gradeBadge: 'Grade A+ · 91% Battery',
+        useCase: 'Business',
+        price: 46500,
+        comparePrice: 52000,
+        specs: 'Core i5-1145G7 · 16GB DDR4 · 512GB NVMe · 14" FHD IPS',
+        cpu: 'Intel Core i5-1145G7 (vPro)',
+        ram: '16GB DDR4 3200MHz',
+        storage: '512GB PCIe NVMe SSD',
+        display: '14.0" FHD IPS Anti-Glare',
+        warranty: '15-Day Replacement + 2-Yr Service',
+        image: 'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        svgType: 'laptop',
+      },
+      {
+        id: 'tt-mba-m2',
+        sku: 'TT-APL-MBAM2',
+        brand: 'Apple',
+        department: 'Laptops',
+        collection: 'NEW ARRIVALS',
+        name: 'Apple MacBook Air M2 (13.6")',
+        condition: 'BRAND NEW',
+        gradeBadge: 'Factory Sealed · 100% Battery',
+        useCase: 'Creator & Dev',
+        price: 114000,
+        comparePrice: 122000,
+        specs: 'Apple M2 8-Core · 8GB Unified · 256GB SSD · Liquid Retina',
+        cpu: 'Apple M2 8-Core CPU / 8-Core GPU',
+        ram: '8GB Unified LPDDR5',
+        storage: '256GB Apple SSD',
+        display: '13.6" Liquid Retina (500 nits)',
+        warranty: '1-Year Apple International Warranty',
+        image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=870&auto=format&fit=crop',
+        svgType: 'laptop',
+      },
+      {
+        id: 'tt-lat-7420',
+        sku: 'TT-DEL-7420',
+        brand: 'Dell',
+        department: 'Laptops',
+        collection: 'BEST SELLERS',
+        name: 'Dell Latitude 7420 Carbon',
+        condition: 'RECONDITIONED',
+        gradeBadge: 'Grade A+ · 89% Battery',
+        useCase: 'Student',
+        price: 34500,
+        comparePrice: 39500,
+        specs: 'Core i5-1135G7 · 16GB RAM · 256GB NVMe · Backlit Keyboard',
+        cpu: 'Intel Core i5-1135G7',
+        ram: '16GB DDR4 Onboard',
+        storage: '256GB M.2 NVMe SSD',
+        display: '14.0" FHD ComfortView+',
+        warranty: '15-Day Replacement + 2-Yr Service',
+        image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=820&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        svgType: 'laptop',
+      },
+      {
+        id: 'tt-ryzen5-ws',
+        sku: 'TT-PC-R5PRO',
+        brand: 'techTitans',
+        department: 'Gaming & Creator',
+        collection: 'NEW ARRIVALS',
+        name: 'techTitans Ryzen 5 Studio Tower',
+        condition: 'BRAND NEW',
+        gradeBadge: 'Custom Bench-Tested · All Boxed',
+        useCase: 'Creator & Dev',
+        price: 58500,
+        comparePrice: 63000,
+        specs: 'Ryzen 5 5600G · 16GB 3200MHz · 512GB Gen4 NVMe · B550M',
+        cpu: 'AMD Ryzen 5 5600G (6C / 12T)',
+        ram: '16GB (2x8GB) DDR4 3200MHz',
+        storage: '512GB Gen4 NVMe SSD',
+        display: 'Tower Rig (Supports Dual 4K)',
+        warranty: '3-Year Official Component Warranty',
+        image: 'https://images.unsplash.com/photo-1542393545-10f5cde2c810?q=80&w=465&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        svgType: 'desktop',
+      },
+      {
+        id: 'tt-hik-8ch',
+        sku: 'TT-SEC-HIK8',
+        brand: 'Hikvision',
+        department: 'CCTV & Networking',
+        collection: 'ACCESSORIES & GEAR',
+        name: 'Hikvision 8CH ColorVu 24/7 Kit',
+        condition: 'BRAND NEW',
+        gradeBadge: 'Official Distributor · Full Kit',
+        useCase: 'CCTV & Networking',
+        price: 28900,
+        comparePrice: 32500,
+        specs: '8x 2MP ColorVu Audio Cams · 8CH DVR · 1TB Surveillance HDD',
+        cpu: '8-Channel Turbo HD DVR + 1TB HDD',
+        ram: 'Built-in Embedded NVR/DVR OS',
+        storage: '1TB Purple Surveillance HDD',
+        display: '24/7 Full-Color Night Vision',
+        warranty: '1-Year Official Replacement Warranty',
+        image: 'https://images.unsplash.com/photo-1618424181497-157f25b6ddd5?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        svgType: 'cctv',
+      },
+      {
+        id: 'tt-hp-840g8',
+        sku: 'TT-HP-840G8',
+        brand: 'HP',
+        department: 'Business & ThinkPad/EliteBook',
+        collection: 'BUSINESS & PRO',
+        name: 'HP EliteBook 840 G8 Aluminum',
+        condition: 'RECONDITIONED',
+        gradeBadge: 'Grade A+ · 93% Battery',
+        useCase: 'Business',
+        price: 49000,
+        comparePrice: 55000,
+        specs: 'Core i7-1165G7 · 16GB DDR4 · 512GB NVMe · Bang & Olufsen',
+        cpu: 'Intel Core i7-1165G7 (up to 4.7GHz)',
+        ram: '16GB DDR4 Dual-Channel',
+        storage: '512GB NVMe SSD',
+        display: '14.0" FHD IPS SureView/Anti-Glare',
+        warranty: '15-Day Replacement + 2-Yr Service',
+        image: 'https://images.unsplash.com/photo-1525373698358-041e3a460346?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        svgType: 'laptop',
+      },
+      {
+        id: 'tt-mon-24ips',
+        sku: 'TT-GEAR-MON24',
+        brand: 'techTitans',
+        department: 'Monitors & Accessories',
+        collection: 'ACCESSORIES & GEAR',
+        name: '24" 100Hz Frameless IPS Monitor',
+        condition: 'BRAND NEW',
+        gradeBadge: 'Boxed · Zero Bright Dot Check',
+        useCase: 'Business',
+        price: 16800,
+        comparePrice: 18900,
+        specs: '23.8" FHD IPS · 100Hz Refresh · HDMI + DP · Low Blue Light',
+        cpu: '100Hz Adaptive-Sync Panel',
+        ram: '99% sRGB Color Accuracy',
+        storage: 'HDMI 1.4 + DisplayPort 1.2',
+        display: '23.8" 1920x1080 IPS Matte',
+        warranty: '3-Year Official Panel Warranty',
+        image: 'https://images.unsplash.com/photo-1626890871138-a286af648586?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        svgType: 'desktop',
+      },
+      {
+        id: 'tt-t14s-g3',
+        sku: 'TT-LNV-T14SG3',
+        brand: 'Lenovo',
+        department: 'Laptops',
+        collection: 'BUSINESS & PRO',
+        name: 'Lenovo ThinkPad T14s Gen 3',
+        condition: 'RECONDITIONED',
+        gradeBadge: 'Grade A+ · 92% Battery',
+        useCase: 'Creator & Dev',
+        price: 68500,
+        comparePrice: 76000,
+        specs: 'Ryzen 7 PRO 6850U · 16GB LPDDR5 · 512GB NVMe · Radeon 680M',
+        cpu: 'AMD Ryzen 7 PRO 6850U (8C / 16T)',
+        ram: '16GB LPDDR5-6400MHz',
+        storage: '512GB PCIe 4.0 NVMe SSD',
+        display: '14.0" WUXGA (1920x1200) 16:10',
+        warranty: '15-Day Replacement + 2-Yr Service',
+        image: 'https://images.unsplash.com/photo-1548092372-0d1bd40894a3?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        svgType: 'laptop',
+      },
+      {
+        id: 'tt-dell-xps13',
+        sku: 'TT-DEL-XPS13',
+        brand: 'Dell',
+        department: 'Gaming & Creator',
+        collection: 'NEW ARRIVALS',
+        name: 'Dell XPS 13 Developer Edition',
+        condition: 'RECONDITIONED',
+        gradeBadge: 'Grade A+ · 94% Battery',
+        useCase: 'Creator & Dev',
+        price: 74500,
+        comparePrice: 82000,
+        specs: 'Core i7-1260P · 16GB LPDDR5 · 512GB NVMe · InfinityEdge FHD+',
+        cpu: 'Intel Core i7-1260P (12C / 16T)',
+        ram: '16GB LPDDR5 5200MHz',
+        storage: '512GB PCIe NVMe SSD',
+        display: '13.4" FHD+ InfinityEdge Anti-Glare',
+        warranty: '15-Day Replacement + 2-Yr Service',
+        image: 'https://images.unsplash.com/photo-1636081893012-32319e7b2106?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        svgType: 'laptop',
+      },
+      {
+        id: 'tt-hp-645g10',
+        sku: 'TT-HP-645G10',
+        brand: 'HP',
+        department: 'Laptops',
+        collection: 'BEST SELLERS',
+        name: 'HP EliteBook 645 G10 Ryzen 5',
+        condition: 'RECONDITIONED',
+        gradeBadge: 'Grade A+ · 90% Battery',
+        useCase: 'Student',
+        price: 51999,
+        comparePrice: 58000,
+        specs: 'Ryzen 5 PRO 7530U · 16GB DDR4 · 256GB NVMe · 14" FHD IPS',
+        cpu: 'AMD Ryzen 5 PRO 7530U (6C / 12T)',
+        ram: '16GB DDR4 3200MHz',
+        storage: '256GB PCIe NVMe SSD',
+        display: '14.0" FHD IPS Anti-Glare',
+        warranty: '15-Day Replacement + 2-Yr Service',
+        image: 'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        svgType: 'laptop',
+      },
+      {
+        id: 'tt-lat-7330',
+        sku: 'TT-DEL-7330',
+        brand: 'Dell',
+        department: 'Business & ThinkPad/EliteBook',
+        collection: 'BUSINESS & PRO',
+        name: 'Dell Latitude 7330 2-in-1 Touch',
+        condition: 'RECONDITIONED',
+        gradeBadge: 'Grade A+ · 92% Battery',
+        useCase: 'Business',
+        price: 55999,
+        comparePrice: 62500,
+        specs: 'Core i5-1245U · 16GB LPDDR4x · 256GB NVMe · 13.3" FHD Touch',
+        cpu: 'Intel Core i5-1245U (10C / 12T)',
+        ram: '16GB LPDDR4x 4266MHz',
+        storage: '256GB PCIe NVMe SSD',
+        display: '13.3" FHD IPS 360° Touch',
+        warranty: '15-Day Replacement + 2-Yr Service',
+        image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=820&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        svgType: 'laptop',
+      },
+      {
+        id: 'tt-len-x1c9',
+        sku: 'TT-LNV-X1C9',
+        brand: 'Lenovo',
+        department: 'Gaming & Creator',
+        collection: 'NEW ARRIVALS',
+        name: 'Lenovo ThinkPad X1 Carbon Gen 9',
+        condition: 'RECONDITIONED',
+        gradeBadge: 'Grade A+ · 95% Battery',
+        useCase: 'Creator & Dev',
+        price: 78500,
+        comparePrice: 86000,
+        specs: 'Core i7-1185G7 · 16GB LPDDR4x · 512GB NVMe · 14" FHD+ 400-Nit',
+        cpu: 'Intel Core i7-1185G7 Evo vPro',
+        ram: '16GB LPDDR4x 4266MHz',
+        storage: '512GB PCIe Gen4 NVMe SSD',
+        display: '14.0" FHD+ (1920x1200) 400-Nit',
+        warranty: '15-Day Replacement + 2-Yr Service',
+        image: 'https://images.unsplash.com/photo-1548092372-0d1bd40894a3?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        svgType: 'laptop',
+      },
+    ];
+
+    const state = {
+      search: '',
+      department: 'ALL',
+      collection: 'ALL',
+      condition: 'ALL',
+      useCase: 'ALL',
+      brand: 'ALL',
+      budget: 'ALL',
+      compareIds: [],
+      cart: [],
+    };
+
+    try {
+      const savedCart = JSON.parse(localStorage.getItem('techtitans_cart_v1') || '[]');
+      if (Array.isArray(savedCart)) {
+        state.cart = savedCart
+          .filter((item) =>
+            item &&
+            PRODUCTS.some((product) => product.id === item.id) &&
+            Number.isInteger(item.qty) &&
+            item.qty > 0
+          )
+          .map((item) => ({ id: item.id, qty: item.qty }));
+      }
+    } catch (_) {
+      state.cart = [];
+    }
+
+    function formatBDT(amount) {
+      return '৳' + Number(amount || 0).toLocaleString('en-BD');
+    }
+
+    function getHardwareSVG(type) {
+      if (type === 'cctv') {
+        return `
+          <svg viewBox="0 0 120 72" class="w-24 h-14 text-white/40" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="18" y="20" width="54" height="26" rx="5" />
+            <circle cx="84" cy="33" r="11" />
+            <path d="M45 46v12M30 58h30" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+      if (type === 'desktop') {
+        return `
+          <svg viewBox="0 0 120 72" class="w-24 h-14 text-white/40" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="20" y="12" width="56" height="36" rx="4" />
+            <path d="M40 56h16M48 48v8" stroke-linecap="round" />
+            <rect x="84" y="14" width="18" height="42" rx="3" />
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 120 72" class="w-24 h-14 text-white/40" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="24" y="14" width="72" height="42" rx="4" />
+          <path d="M10 58h100" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    function buildProductWhatsAppUrl(product) {
+      const msg = encodeURIComponent(
+        `Hello techTitans Rangpur (Shops 20 & 22), I want to inquire about: ${product.name} [${product.condition}] (${product.sku}) - ${formatBDT(product.price)}.`
+      );
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+    }
+
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+      return PRODUCTS.filter((p) => {
+        if (state.department !== 'ALL' && p.department !== state.department) return false;
+        if (state.collection !== 'ALL' && p.collection !== state.collection) return false;
+        if (state.condition !== 'ALL' && p.condition !== state.condition) return false;
+        if (state.useCase !== 'ALL' && p.useCase !== state.useCase) return false;
+        if (state.brand !== 'ALL' && p.brand !== state.brand) return false;
+        if (state.budget === 'UNDER_40K' && p.price >= 40000) return false;
+        if (state.budget === '40K_65K' && (p.price < 40000 || p.price > 65000)) return false;
+        if (state.budget === 'ABOVE_65K' && p.price <= 65000) return false;
+        if (q) {
+          const haystack = `${p.name} ${p.brand} ${p.sku} ${p.condition} ${p.useCase} ${p.specs} ${p.department}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const emptyState = document.getElementById('emptyCatalogState');
+      const countLabel = document.getElementById('catalogCountLabel');
+      if (!grid || !emptyState || !countLabel) return;
+
+      const filtered = getFilteredProducts();
+      countLabel.textContent = `Showing ${filtered.length} of ${PRODUCTS.length} units`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((p) => {
+          const isCompared = state.compareIds.includes(p.id);
+          const isBrandNew = p.condition === 'BRAND NEW';
+          const condBadgeClass = isBrandNew
+            ? 'bg-white text-black'
+            : 'bg-black/85 text-white border border-white/30';
+
+          return `
+            <article class="glass-panel product-card rounded-3xl p-4 flex flex-col justify-between">
+              <div>
+                <div class="relative h-40 rounded-2xl bg-black border border-white/10 overflow-hidden flex items-center justify-center mb-3.5">
+                  <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+                    ${getHardwareSVG(p.svgType)}
+                  </div>
+                  <img
+                    src="${p.image}"
+                    alt="${p.name} — ${p.condition}"
+                    loading="lazy"
+                    class="product-photo relative z-10 w-full h-full object-cover"
+                    onerror="this.remove()"
+                  />
+                  <span class="absolute top-2.5 left-2.5 z-20 px-2.5 py-0.5 rounded-full font-sub text-[10px] font-bold uppercase tracking-wider ${condBadgeClass}">
+                    ${p.condition}
+                  </span>
+                  <button
+                    type="button"
+                    onclick="toggleCompare('${p.id}')"
+                    class="absolute top-2.5 right-2.5 z-20 px-2.5 py-1 rounded-full font-sub text-[10px] font-semibold cursor-pointer transition-colors ${
+                      isCompared
+                        ? 'bg-white text-black'
+                        : 'bg-black/75 text-white border border-white/25 hover:bg-white hover:text-black'
+                    }"
+                  >
+                    ${isCompared ? 'Compared ✓' : '+ Compare'}
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] font-sub text-silverMuted">
+                  <span>${p.brand} · ${p.useCase}</span>
+                  <span>${p.gradeBadge}</span>
+                </div>
+
+                <h3 class="font-display font-bold text-base text-white mt-1 leading-snug">${p.name}</h3>
+                <p class="text-xs text-silverSoft mt-1.5 line-clamp-2">${p.specs}</p>
+              </div>
+
+              <div class="mt-4 pt-3.5 border-t border-white/10 space-y-3">
+                <div class="flex items-baseline justify-between gap-2">
+                  <div>
+                    <span class="font-display font-extrabold text-lg text-white">${formatBDT(p.price)}</span>
+                    ${
+                      p.comparePrice
+                        ? `<span class="text-xs text-silverMuted line-through ml-1.5">${formatBDT(p.comparePrice)}</span>`
+                        : ''
+                    }
+                  </div>
+                  <span class="text-[10px] font-sub text-silverMuted">${p.sku}</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onclick="addToCart('${p.id}', true)"
+                    class="btn-primary-light py-2 px-3 rounded-xl font-sub font-bold text-[11px] uppercase tracking-wider cursor-pointer"
+                  >
+                    Add &amp; Checkout
+                  </button>
+                  <a
+                    href="${buildProductWhatsAppUrl(p)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-glass py-2 px-3 rounded-xl font-sub font-semibold text-[11px] uppercase tracking-wider text-center"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function renderLaptopGallery() {
+      const container = document.getElementById('laptopGalleryGrid');
+      if (!container) return;
+
+      const laptops = PRODUCTS.filter((p) => p.svgType === 'laptop').slice(0, 6);
+      container.innerHTML = laptops
+        .map(
+          (unit) => `
+          <article class="glass-panel gallery-card rounded-3xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="relative h-44 rounded-2xl bg-black border border-white/10 overflow-hidden flex items-center justify-center mb-3.5">
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+                  ${getHardwareSVG('laptop')}
+                </div>
+                <img
+                  src="${unit.image}"
+                  alt="${unit.name} bench showcase"
+                  loading="lazy"
+                  class="product-photo relative z-10 w-full h-full object-cover"
+                  onerror="this.remove()"
+                />
+                <span class="absolute top-3 left-3 z-20 px-2.5 py-0.5 rounded-full bg-black/80 border border-white/20 font-sub text-[10px] font-bold uppercase text-white">
+                  ${unit.condition}
+                </span>
+              </div>
+              <div class="flex items-center justify-between text-xs text-silverSoft">
+                <span class="font-sub">${unit.brand} · ${unit.gradeBadge}</span>
+                <span class="font-display font-bold text-white">${formatBDT(unit.price)}</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-white mt-1">${unit.name}</h4>
+              <p class="text-xs text-silverSoft mt-1 line-clamp-1">${unit.specs}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onclick="addToCart('${unit.id}', false)"
+                class="btn-primary-light px-3.5 py-1.5 rounded-xl font-sub font-bold text-[11px] cursor-pointer"
+              >
+                Add to Bag
+              </button>
+              <a
+                href="${buildProductWhatsAppUrl(unit)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-glass px-3.5 py-1.5 rounded-xl font-sub font-semibold text-[11px]"
+              >
+                Ask on WhatsApp
+              </a>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function setTelemetryMode(mode) {
+      const btnRecond = document.getElementById('telemetryBtnRecond');
+      const btnNew = document.getElementById('telemetryBtnNew');
+      const img = document.getElementById('telemetryImage');
+      const fallback = document.getElementById('telemetryFallback');
+      const tag = document.getElementById('telemetryTag');
+      const model = document.getElementById('telemetryModel');
+      const battery = document.getElementById('telemetryBattery');
+      const specsList = document.getElementById('telemetrySpecsList');
+
+      const isNew = mode === 'BRAND NEW';
+      if (btnRecond && btnNew) {
+        btnRecond.className = isNew
+          ? 'px-3 py-1 rounded-full text-[11px] font-sub font-semibold text-silverSoft hover:text-white cursor-pointer transition-all'
+          : 'px-3 py-1 rounded-full text-[11px] font-sub font-semibold bg-white text-black cursor-pointer transition-all';
+        btnNew.className = isNew
+          ? 'px-3 py-1 rounded-full text-[11px] font-sub font-semibold bg-white text-black cursor-pointer transition-all'
+          : 'px-3 py-1 rounded-full text-[11px] font-sub font-semibold text-silverSoft hover:text-white cursor-pointer transition-all';
+      }
+
+      if (fallback) fallback.innerHTML = getHardwareSVG(isNew ? 'desktop' : 'laptop');
+
+      if (isNew) {
+        if (img) {
+          img.src = 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=870&auto=format&fit=crop';
+          img.alt = 'Factory sealed Brand New hardware at techTitans';
+        }
+        if (tag) tag.textContent = 'FACTORY SEALED RETAIL';
+        if (model) model.textContent = 'MacBook Air M2 · Ryzen Studio · Hikvision';
+        if (battery) battery.textContent = '100% Virgin Box';
+        if (specsList) {
+          specsList.innerHTML = `
+            <div class="flex items-center justify-between py-2 border-b border-white/10">
+              <span class="text-silverSoft">Packaging &amp; Serial Check</span>
+              <span class="font-semibold text-white">Unopened Seal · Verified Serial</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-white/10">
+              <span class="text-silverSoft">Power-On &amp; Panel Audit</span>
+              <span class="font-semibold text-white">Zero Cycles · Official Specs</span>
+            </div>
+            <div class="flex items-center justify-between py-2">
+              <span class="text-silverSoft">Official Warranty Cover</span>
+              <span class="font-semibold text-white">1-Yr to 3-Yr Brand/Dist. Warranty</span>
+            </div>
+          `;
+        }
+      } else {
+        if (img) {
+          img.src = 'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D';
+          img.alt = '18-Point Lab-Certified Reconditioned laptops at techTitans';
+        }
+        if (tag) tag.textContent = 'GRADE A+ VERIFIED';
+        if (model) model.textContent = 'ThinkPad T14 Gen 2 · EliteBook 840 G8';
+        if (battery) battery.textContent = '89%–95% Health';
+        if (specsList) {
+          specsList.innerHTML = `
+            <div class="flex items-center justify-between py-2 border-b border-white/10">
+              <span class="text-silverSoft">Chassis &amp; Hinge Inspection</span>
+              <span class="font-semibold text-white">Zero Cracks · Tested Torque</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-white/10">
+              <span class="text-silverSoft">NVMe SSD &amp; RAM Stress</span>
+              <span class="font-semibold text-white">SMART Passed · Dual-Channel OK</span>
+            </div>
+            <div class="flex items-center justify-between py-2">
+              <span class="text-silverSoft">Replacement &amp; Service Cover</span>
+              <span class="font-semibold text-white">15-Day Replacement + 2-Yr Service</span>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function handleSearchInput(value) {
+      state.search = value || '';
+      ['searchInput', 'mobileTopSearchInput', 'mobileSheetSearch'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.value !== state.search) {
+          el.value = state.search;
+        }
+      });
+      renderCatalog();
+    }
+
+    function selectDepartment(dept, shouldScroll = false) {
+      state.department = dept;
+      document.querySelectorAll('#quickCategoryPills [data-dept]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-dept') === dept);
+      });
+      renderCatalog();
+      if (shouldScroll) {
+        document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function selectCollection(col) {
+      state.collection = col;
+      document.querySelectorAll('#collectionTabs [data-col]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-col') === col);
+      });
+      renderCatalog();
+    }
+
+    function selectCondition(cond, shouldScroll = false) {
+      state.condition = cond;
+      document.querySelectorAll('[data-cond]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-cond') === cond);
+      });
+      renderCatalog();
+      if (shouldScroll) {
+        document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function selectUseCase(useCase) {
+      state.useCase = useCase;
+      document.querySelectorAll('[data-use]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-use') === useCase);
+      });
+      renderCatalog();
+    }
+
+    function applyQuickFinder() {
+      const brandEl = document.getElementById('finderBrand');
+      const condEl = document.getElementById('finderCondition');
+      const budgetEl = document.getElementById('finderBudget');
+
+      state.brand = brandEl ? brandEl.value : 'ALL';
+      state.condition = condEl ? condEl.value : 'ALL';
+      state.budget = budgetEl ? budgetEl.value : 'ALL';
+
+      document.querySelectorAll('[data-cond]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-cond') === state.condition);
+      });
+
+      renderCatalog();
+      renderFinderResults(true);
+      showToast('Updated matching product cards below');
+    }
+
+    function renderFinderResults(isActiveSearch = false) {
+      const container = document.getElementById('finderResultsGrid');
+      const heading = document.getElementById('finderSpotlightHeading');
+      if (!container) return;
+
+      const hasFinderCriteria =
+        isActiveSearch ||
+        state.brand !== 'ALL' ||
+        state.condition !== 'ALL' ||
+        state.budget !== 'ALL';
+
+      const matches = hasFinderCriteria ? getFilteredProducts() : PRODUCTS.slice(0, 4);
+
+      if (heading) {
+        heading.textContent = hasFinderCriteria
+          ? `Finder Results (${matches.length} Matching ${matches.length === 1 ? 'Unit' : 'Units'})`
+          : 'Featured Showroom Picks · Instant Match Preview';
+      }
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="sm:col-span-2 lg:col-span-4 rounded-2xl border border-white/10 bg-black/50 p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm text-silverSoft">
+              No exact unit matched <strong class="text-white">${state.brand !== 'ALL' ? state.brand : 'any brand'}</strong> ·
+              <strong class="text-white">${state.condition !== 'ALL' ? state.condition : 'any condition'}</strong> in that budget range.
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="resetFilters()" class="btn-primary-light px-4 py-2 rounded-full font-sub font-bold text-[11px] uppercase cursor-pointer">
+                Reset Finder
+              </button>
+              <a
+                href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello techTitans Rangpur, I am looking for a custom laptop configuration within my budget.')}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-glass px-4 py-2 rounded-full font-sub font-semibold text-[11px] uppercase"
+              >
+                Request on WhatsApp
+              </a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = matches
+        .slice(0, 4)
+        .map((p) => {
+          const isBrandNew = p.condition === 'BRAND NEW';
+          const badgeCls = isBrandNew
+            ? 'bg-white text-black'
+            : 'bg-black/85 text-white border border-white/30';
+          return `
+            <article class="rounded-2xl border border-white/12 bg-black/55 hover:border-white/35 transition-all p-3 flex flex-col justify-between group">
+              <div>
+                <div class="relative h-32 rounded-xl bg-black border border-white/10 overflow-hidden flex items-center justify-center mb-2.5">
+                  <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+                    ${getHardwareSVG(p.svgType)}
+                  </div>
+                  <img
+                    src="${p.image}"
+                    alt="${p.name} — ${p.condition}"
+                    loading="lazy"
+                    class="product-photo relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    onerror="this.remove()"
+                  />
+                  <span class="absolute top-2 left-2 z-20 px-2 py-0.5 rounded-full font-sub text-[9px] font-bold uppercase tracking-wider ${badgeCls}">
+                    ${p.condition}
+                  </span>
+                </div>
+                <div class="flex items-center justify-between text-[10px] font-sub text-silverMuted">
+                  <span>${p.brand}</span>
+                  <span>${p.gradeBadge}</span>
+                </div>
+                <h4 class="font-display font-bold text-sm text-white mt-0.5 line-clamp-1">${p.name}</h4>
+                <p class="text-[11px] text-silverSoft mt-1 line-clamp-1">${p.specs}</p>
+              </div>
+
+              <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <span class="font-display font-extrabold text-sm text-white">${formatBDT(p.price)}</span>
+                  ${
+                    p.comparePrice
+                      ? `<span class="text-[10px] text-silverMuted line-through ml-1">${formatBDT(p.comparePrice)}</span>`
+                      : ''
+                  }
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="addToCart('${p.id}', true)"
+                    class="btn-primary-light px-2.5 py-1 rounded-lg font-sub font-bold text-[10px] uppercase cursor-pointer"
+                  >
+                    Buy
+                  </button>
+                  <a
+                    href="${buildProductWhatsAppUrl(p)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-glass px-2.5 py-1 rounded-lg font-sub font-semibold text-[10px] uppercase"
+                  >
+                    WA
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function resetFilters() {
+      state.search = '';
+      state.department = 'ALL';
+      state.collection = 'ALL';
+      state.condition = 'ALL';
+      state.useCase = 'ALL';
+      state.brand = 'ALL';
+      state.budget = 'ALL';
+
+      ['searchInput', 'mobileTopSearchInput', 'mobileSheetSearch'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const brandEl = document.getElementById('finderBrand');
+      if (brandEl) brandEl.value = 'ALL';
+      const condEl = document.getElementById('finderCondition');
+      if (condEl) condEl.value = 'ALL';
+      const budgetEl = document.getElementById('finderBudget');
+      if (budgetEl) budgetEl.value = 'ALL';
+
+      document.querySelectorAll('#quickCategoryPills [data-dept]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-dept') === 'ALL');
+      });
+      document.querySelectorAll('#collectionTabs [data-col]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-col') === 'ALL');
+      });
+      document.querySelectorAll('[data-cond]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-cond') === 'ALL');
+      });
+      document.querySelectorAll('[data-use]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-use') === 'ALL');
+      });
+
+      renderCatalog();
+      renderFinderResults(false);
+      showToast('Showing all 12 verified units');
+    }
+
+    function switchGradingTab(tab) {
+      const tabRecond = document.getElementById('tabGradeRecond');
+      const tabNew = document.getElementById('tabGradeNew');
+      const cardRecond = document.getElementById('cardGradeRecond');
+      const cardNew = document.getElementById('cardGradeNew');
+
+      if (tab === 'NEW') {
+        tabNew?.classList.add('active');
+        tabRecond?.classList.remove('active');
+        cardNew?.classList.add('border-white/30');
+        cardRecond?.classList.remove('border-white/30');
+      } else {
+        tabRecond?.classList.add('active');
+        tabNew?.classList.remove('active');
+        cardRecond?.classList.add('border-white/30');
+        cardNew?.classList.remove('border-white/30');
+      }
+    }
+
+    function toggleCompare(productId) {
+      const idx = state.compareIds.indexOf(productId);
+      if (idx >= 0) {
+        state.compareIds.splice(idx, 1);
+        showToast('Removed from comparison');
+      } else {
+        if (state.compareIds.length >= 3) {
+          showToast('Maximum 3 items can be compared at once');
+          return;
+        }
+        state.compareIds.push(productId);
+        showToast('Added to comparison');
+      }
+      updateCompareBadges();
+      renderCatalog();
+    }
+
+    function clearCompareList() {
+      state.compareIds = [];
+      updateCompareBadges();
+      renderCatalog();
+      renderCompareModal();
+    }
+
+    function updateCompareBadges() {
+      const headerCount = document.getElementById('compareHeaderCount');
+      const inlineCount = document.getElementById('compareInlineCount');
+      if (headerCount) headerCount.textContent = String(state.compareIds.length);
+      if (inlineCount) inlineCount.textContent = String(state.compareIds.length);
+    }
+
+    function openCompareModal() {
+      renderCompareModal();
+      const modal = document.getElementById('compareModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function hideCompareModal() {
+      const modal = document.getElementById('compareModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function closeCompareModal(e) {
+      if (e.target === e.currentTarget) hideCompareModal();
+    }
+
+    function renderCompareModal() {
+      const body = document.getElementById('compareModalBody');
+      if (!body) return;
+
+      const items = state.compareIds
+        .map((id) => PRODUCTS.find((p) => p.id === id))
+        .filter(Boolean);
+
+      if (items.length === 0) {
+        body.innerHTML = `
+          <div class="py-10 text-center space-y-3">
+            <p class="font-display font-bold text-base text-white">No units selected for comparison yet.</p>
+            <p class="text-xs text-silverSoft">Click <span class="text-white">+ Compare</span> on up to 3 products in the catalog.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const rows = [
+        { label: 'Condition', fn: (p) => p.condition },
+        { label: 'Grading / Battery', fn: (p) => p.gradeBadge },
+        { label: 'Price (BDT)', fn: (p) => formatBDT(p.price) },
+        { label: 'Processor', fn: (p) => p.cpu },
+        { label: 'Memory', fn: (p) => p.ram },
+        { label: 'Storage', fn: (p) => p.storage },
+        { label: 'Display / Panel', fn: (p) => p.display },
+        { label: 'Warranty', fn: (p) => p.warranty },
+      ];
+
+      body.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-white/15">
+                <th class="py-3 pr-4 text-silverMuted font-sub uppercase">Specification</th>
+                ${items
+                  .map(
+                    (p) => `
+                  <th class="py-3 px-3 text-white font-display font-bold min-w-[180px]">
+                    <div>${p.name}</div>
+                    <div class="mt-2 flex gap-2">
+                      <button type="button" onclick="addToCart('${p.id}', true); hideCompareModal();" class="btn-primary-light px-3 py-1 rounded-full text-[10px] font-bold cursor-pointer">
+                        Checkout
+                      </button>
+                      <button type="button" onclick="toggleCompare('${p.id}'); renderCompareModal();" class="btn-glass px-2.5 py-1 rounded-full text-[10px] cursor-pointer">
+                        Remove
+                      </button>
+                    </div>
+                  </th>
+                `
+                  )
+                  .join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows
+                .map(
+                  (r) => `
+                <tr class="border-b border-white/10">
+                  <td class="py-2.5 pr-4 text-silverSoft font-sub">${r.label}</td>
+                  ${items.map((p) => `<td class="py-2.5 px-3 text-white">${r.fn(p)}</td>`).join('')}
+                </tr>
+              `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem('techtitans_cart_v1', JSON.stringify(state.cart));
+      } catch (_) {}
+    }
+
+    function addToCart(productId, openAfter = false) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = state.cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: product.id, qty: 1 });
+      }
+      saveCart();
+      renderCart();
+      showToast(`Added ${product.name} to bag`);
+
+      if (openAfter) {
+        openCartDrawer();
+      }
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = state.cart.find((c) => c.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter((c) => c.id !== productId);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const countBadge = document.getElementById('cartHeaderCount');
+      const headerSubtotalEl = document.getElementById('cartHeaderSubtotal');
+      const subtotalEl = document.getElementById('cartSubtotalLabel');
+
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = state.cart.reduce((sum, item) => {
+        const prod = PRODUCTS.find((p) => p.id === item.id);
+        return sum + (prod ? prod.price * item.qty : 0);
+      }, 0);
+
+      if (countBadge) countBadge.textContent = String(totalQty);
+      if (headerSubtotalEl) headerSubtotalEl.textContent = formatBDT(subtotal);
+      if (subtotalEl) subtotalEl.textContent = formatBDT(subtotal);
+
+      if (!container) return;
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center space-y-2">
+            <p class="font-display font-bold text-sm text-white">Your bag is currently empty</p>
+            <p class="text-xs text-silverSoft">Add any laptop or hardware item from the catalog to start 1-page checkout.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.cart
+        .map((item) => {
+          const prod = PRODUCTS.find((p) => p.id === item.id);
+          if (!prod) return '';
+          return `
+            <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="text-[10px] font-sub uppercase tracking-wider text-silverSoft">${prod.condition}</span>
+                <h5 class="font-display font-bold text-xs sm:text-sm text-white truncate">${prod.name}</h5>
+                <p class="text-xs text-silverBright font-sub mt-0.5">${formatBDT(prod.price * item.qty)}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="updateCartQty('${prod.id}', -1)" class="w-7 h-7 rounded-lg border border-white/20 text-white text-xs font-bold cursor-pointer">−</button>
+                <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+                <button type="button" onclick="updateCartQty('${prod.id}', 1)" class="w-7 h-7 rounded-lg border border-white/20 text-white text-xs font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function openCartDrawer() {
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      const drawer = document.getElementById('cartDrawer');
+      if (backdrop) backdrop.classList.remove('hidden');
+      if (drawer) drawer.classList.remove('translate-x-full');
+    }
+
+    function closeCartDrawer() {
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      const drawer = document.getElementById('cartDrawer');
+      if (backdrop) backdrop.classList.add('hidden');
+      if (drawer) drawer.classList.add('translate-x-full');
+    }
+
+    function openMobileNavDrawer() {
+      const backdrop = document.getElementById('mobileNavBackdrop');
+      const drawer = document.getElementById('mobileNavDrawer');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (backdrop) backdrop.classList.remove('hidden');
+      if (drawer) drawer.classList.remove('-translate-x-full');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMobileNavDrawer() {
+      const backdrop = document.getElementById('mobileNavBackdrop');
+      const drawer = document.getElementById('mobileNavDrawer');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (backdrop) backdrop.classList.add('hidden');
+      if (drawer) drawer.classList.add('-translate-x-full');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function focusCommandSearch() {
+      const desktopInput = document.getElementById('searchInput');
+      const mobileInput = document.getElementById('mobileTopSearchInput');
+      if (desktopInput && desktopInput.offsetParent !== null) {
+        desktopInput.focus();
+        desktopInput.select();
+      } else if (mobileInput && mobileInput.offsetParent !== null) {
+        mobileInput.focus();
+        mobileInput.select();
+      }
+    }
+
+    function handleDockScroll() {
+      const dock = document.getElementById('mainCommandDock');
+      const inner = document.getElementById('commandDockInner');
+      if (!dock || !inner) return;
+      if (window.scrollY > 24) {
+        dock.classList.add('is-scrolled');
+        inner.classList.remove('py-3');
+        inner.classList.add('py-2');
+      } else {
+        dock.classList.remove('is-scrolled');
+        inner.classList.remove('py-2');
+        inner.classList.add('py-3');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement?.tagName;
+      const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        focusCommandSearch();
+        return;
+      }
+
+      if (!isTyping && e.key === '/') {
+        e.preventDefault();
+        focusCommandSearch();
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        closeMobileNavDrawer();
+        closeCartDrawer();
+        hideCompareModal();
+        if (isTyping && document.activeElement) {
+          document.activeElement.blur();
+        }
+      }
+    });
+
+    window.addEventListener('scroll', handleDockScroll, { passive: true });
+
+    function handleCheckoutSubmit(event) {
+      event.preventDefault();
+      if (state.cart.length === 0) {
+        showToast('Add at least one item to your bag first');
+        return;
+      }
+
+      const name = (document.getElementById('custName')?.value || '').trim();
+      const phone = (document.getElementById('custPhone')?.value || '').trim();
+      const city = document.getElementById('custCity')?.value || 'Rangpur Showroom Pickup';
+      const address = (document.getElementById('custAddress')?.value || '').trim();
+      const payMethod =
+        document.querySelector('input[name="payMethod"]:checked')?.value || 'Cash on Delivery (COD)';
+
+      const lines = state.cart.map((item) => {
+        const prod = PRODUCTS.find((p) => p.id === item.id);
+        return prod ? `• ${item.qty}x ${prod.name} (${prod.condition}) — ${formatBDT(prod.price * item.qty)}` : '';
+      }).filter(Boolean);
+
+      const total = state.cart.reduce((sum, item) => {
+        const prod = PRODUCTS.find((p) => p.id === item.id);
+        return sum + (prod ? prod.price * item.qty : 0);
+      }, 0);
+
+      const statusBox = document.getElementById('checkoutStatusBox');
+      if (statusBox) {
+        statusBox.classList.remove('hidden');
+        statusBox.innerHTML = `
+          <div class="font-display font-bold text-white">Order Summary Ready (${formatBDT(total)})</div>
+          <div>Customer: <span class="text-white">${name}</span> (${phone})</div>
+          <div>Delivery: <span class="text-white">${city}</span>${address ? ` — ${address}` : ''}</div>
+          <div>Payment: <span class="text-white">${payMethod}</span></div>
+        `;
+      }
+
+      showToast('Order summary confirmed!');
+    }
+
+    function orderViaWhatsAppFromCart() {
+      if (state.cart.length === 0) {
+        showToast('Your bag is empty — add an item first');
+        return;
+      }
+
+      const name = (document.getElementById('custName')?.value || '').trim();
+      const phone = (document.getElementById('custPhone')?.value || '').trim();
+      const city = document.getElementById('custCity')?.value || 'Rangpur Showroom Pickup';
+      const address = (document.getElementById('custAddress')?.value || '').trim();
+      const payMethod =
+        document.querySelector('input[name="payMethod"]:checked')?.value || 'Cash on Delivery (COD)';
+
+      const itemsText = state.cart
+        .map((item) => {
+          const prod = PRODUCTS.find((p) => p.id === item.id);
+          return prod ? `- ${item.qty}x ${prod.name} [${prod.condition}] (${formatBDT(prod.price * item.qty)})` : '';
+        })
+        .filter(Boolean)
+        .join('\n');
+
+      const total = state.cart.reduce((sum, item) => {
+        const prod = PRODUCTS.find((p) => p.id === item.id);
+        return sum + (prod ? prod.price * item.qty : 0);
+      }, 0);
+
+      const message = encodeURIComponent(
+        [
+          'Hello techTitans Rangpur, I would like to place an order:',
+          itemsText,
+          `Total: ${formatBDT(total)}`,
+          name ? `Name: ${name}` : null,
+          phone ? `Phone: ${phone}` : null,
+          `Delivery: ${city}`,
+          address ? `Address: ${address}` : null,
+          `Payment: ${payMethod}`,
+        ]
+          .filter(Boolean)
+          .join('\n')
+      );
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp order...');
+    }
+
+    function handleQuoteSubmit(event) {
+      event.preventDefault();
+      const name = (document.getElementById('quoteName')?.value || '').trim();
+      const phone = (document.getElementById('quotePhone')?.value || '').trim();
+      const category = document.getElementById('quoteCategory')?.value || 'Business & Office Laptops';
+      const qty = document.getElementById('quoteQty')?.value || '1';
+      const notes = (document.getElementById('quoteNotes')?.value || '').trim();
+
+      const confirmEl = document.getElementById('quoteConfirmation');
+      if (confirmEl) {
+        confirmEl.textContent = `Quote prepared for ${qty}x ${category} — opening WhatsApp...`;
+      }
+
+      const message = encodeURIComponent(
+        [
+          'Hello techTitans Rangpur, bulk/CCTV quote request:',
+          `Name/Org: ${name}`,
+          `Phone: ${phone}`,
+          `Category: ${category}`,
+          `Quantity: ${qty}`,
+          notes ? `Details: ${notes}` : null,
+        ]
+          .filter(Boolean)
+          .join('\n')
+      );
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank', 'noopener,noreferrer');
+      showToast('Quote summary generated for WhatsApp');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      handleDockScroll();
+      setTelemetryMode('RECONDITIONED');
+      updateCompareBadges();
+      renderFinderResults(false);
+      renderCatalog();
+      renderLaptopGallery();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
